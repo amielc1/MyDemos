@@ -1,0 +1,11 @@
+﻿<Window x:Class="AsynchronousProgressBar.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Async Progress Bar" Height="200" Width="400">
+    <StackPanel Margin="20">
+        <Button x:Name="StartButton" Content="Start" Click="StartButton_Click" Width="100" Margin="0,0,0,10"/>
+        <ProgressBar x:Name="ProgressBar" Height="25" Minimum="0" Maximum="100" Margin="0,0,0,10"/>
+        <TextBlock x:Name="ProgressText" Margin="0,0,0,10"/>
+        <Button x:Name="AbortButton" Content="Abort" Click="AbortButton_Click" Width="100" IsEnabled="False"/>
+    </StackPanel>
+</Window>
