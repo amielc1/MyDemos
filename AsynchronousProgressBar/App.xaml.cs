@@ -8,5 +8,4 @@ namespace AsynchronousProgressBar
     public partial class App : Application
     {
     }
-
 }

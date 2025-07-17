@@ -6,13 +6,13 @@ namespace LongOperationLib;
 public class LongOperation
 {
     // Simulates a long operation, reporting progress and supporting cancellation.
-    public async Task RunAsync(IProgress<ProgressInfo> progress, CancellationToken cancellationToken)
+    public async Task RunAlgoAsync(IProgress<ProgressInfo> progress, CancellationToken cancellationToken)
     {
         var startTime = DateTime.UtcNow;
         for (int i = 1; i <= 100; i++)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            await Task.Delay(500, cancellationToken); // Simulate work
+            await Task.Delay(50, cancellationToken); // Simulate work
             Trace.WriteLine($"Performing Step {i}");
 
             TimeSpan elapsed = DateTime.UtcNow - startTime;

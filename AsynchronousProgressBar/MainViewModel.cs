@@ -38,13 +38,18 @@ public partial class MainViewModel : ObservableObject
                 ProgressText = $"Progress: {info.Percent}%";
             }
         });
-
+        var progressWindow = new ProgressWindow
+        {
+            DataContext = this // or a new ProgressViewModel if you separate concerns
+        };
+        progressWindow.Show();
         var longOp = new LongOperation();
 
         try
         {
-            await longOp.RunAsync(progress, _cts.Token);
+            await longOp.RunAlgoAsync(progress, _cts.Token);
             ProgressText = "Completed!";
+            progressWindow.Close();
         }
         catch (OperationCanceledException)
         {
