@@ -2,10 +2,15 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:asynchronousProgressBar="clr-namespace:AsynchronousProgressBar"
+
         Title="Async Progress Bar" Height="200" Width="400">
     <Window.Resources>
         <asynchronousProgressBar:InverseBooleanConverter x:Key="InverseBooleanConverter"/>
+        <asynchronousProgressBar:MainViewModel x:Key="MainViewModel"/>
     </Window.Resources>
+    <Window.DataContext>
+        <StaticResource ResourceKey="MainViewModel"/>
+    </Window.DataContext>
     <StackPanel Margin="20">
         <Button Content="Start"
                 Command="{Binding StartCommand}"

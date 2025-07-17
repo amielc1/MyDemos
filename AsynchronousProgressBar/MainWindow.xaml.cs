@@ -1,13 +1,11 @@
 ﻿using System.Windows;
 
-namespace AsynchronousProgressBar
+namespace AsynchronousProgressBar;
+
+public partial class MainWindow : Window
 {
-    public partial class MainWindow : Window
+    public MainWindow()
     {
-        public MainWindow()
-        {
-            InitializeComponent();
-            DataContext = new MainViewModel();
-        }
+        InitializeComponent();
     }
 }

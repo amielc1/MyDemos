@@ -1,44 +1,26 @@
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using LongOperationLib;
-using System.ComponentModel;
-using System.Runtime.CompilerServices;
-using System.Windows.Input;
+using System;
+using System.Threading;
+using System.Threading.Tasks;
 
 namespace AsynchronousProgressBar
 {
-    public class MainViewModel : INotifyPropertyChanged
+    public partial class MainViewModel : ObservableObject
     {
-        private int _progressValue;
-        private string _progressText = "Ready";
-        private bool _isRunning;
+        [ObservableProperty]
+        private int progressValue;
+
+        [ObservableProperty]
+        private string progressText = "Ready";
+
+        [ObservableProperty]
+        private bool isRunning;
+
         private CancellationTokenSource? _cts;
 
-        public int ProgressValue
-        {
-            get => _progressValue;
-            set { _progressValue = value; OnPropertyChanged(); }
-        }
-
-        public string ProgressText
-        {
-            get => _progressText;
-            set { _progressText = value; OnPropertyChanged(); }
-        }
-
-        public bool IsRunning
-        {
-            get => _isRunning;
-            set { _isRunning = value; OnPropertyChanged(); }
-        }
-
-        public ICommand StartCommand { get; }
-        public ICommand AbortCommand { get; }
-
-        public MainViewModel()
-        {
-            StartCommand = new RelayCommand(async _ => await StartAsync(), _ => !IsRunning);
-            AbortCommand = new RelayCommand(_ => Abort(), _ => IsRunning);
-        }
-
+        [RelayCommand(CanExecute = nameof(CanStart))]
         private async Task StartAsync()
         {
             IsRunning = true;
@@ -66,37 +48,24 @@ namespace AsynchronousProgressBar
             finally
             {
                 IsRunning = false;
+                StartCommand.NotifyCanExecuteChanged();
+                AbortCommand.NotifyCanExecuteChanged();
             }
         }
 
+        [RelayCommand(CanExecute = nameof(CanAbort))]
         private void Abort()
         {
             _cts?.Cancel();
         }
 
-        public event PropertyChangedEventHandler? PropertyChanged;
-        protected void OnPropertyChanged([CallerMemberName] string? name = null)
-            => PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
-    }
+        private bool CanStart() => !IsRunning;
+        private bool CanAbort() => IsRunning;
 
-    // Simple RelayCommand implementation
-    public class RelayCommand : ICommand
-    {
-        private readonly Action<object?> _execute;
-        private readonly Predicate<object?>? _canExecute;
-
-        public RelayCommand(Action<object?> execute, Predicate<object?>? canExecute = null)
+        partial void OnIsRunningChanged(bool value)
         {
-            _execute = execute;
-            _canExecute = canExecute;
-        }
-
-        public bool CanExecute(object? parameter) => _canExecute == null || _canExecute(parameter);
-        public void Execute(object? parameter) => _execute(parameter);
-        public event EventHandler? CanExecuteChanged
-        {
-            add => CommandManager.RequerySuggested += value!;
-            remove => CommandManager.RequerySuggested -= value!;
+            StartCommand.NotifyCanExecuteChanged();
+            AbortCommand.NotifyCanExecuteChanged();
         }
     }
 }
