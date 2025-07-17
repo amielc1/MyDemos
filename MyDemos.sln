@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AsynchronousProgressBar", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LongOperationLib", "LongOperationLib\LongOperationLib.csproj", "{A7305529-9387-420D-8099-FB428A0F1E9E}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CommonModels", "CommonModels\CommonModels.csproj", "{3FA244E2-1461-4793-9416-8D9E3DB8A869}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -21,6 +23,10 @@ Global
 		{A7305529-9387-420D-8099-FB428A0F1E9E}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A7305529-9387-420D-8099-FB428A0F1E9E}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{A7305529-9387-420D-8099-FB428A0F1E9E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{3FA244E2-1461-4793-9416-8D9E3DB8A869}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{3FA244E2-1461-4793-9416-8D9E3DB8A869}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{3FA244E2-1461-4793-9416-8D9E3DB8A869}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{3FA244E2-1461-4793-9416-8D9E3DB8A869}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
