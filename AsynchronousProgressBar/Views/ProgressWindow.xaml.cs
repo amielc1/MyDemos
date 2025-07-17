@@ -1,6 +1,6 @@
 ﻿using System.Windows;
 
-namespace AsynchronousProgressBar
+namespace AsynchronousProgressBar.Views
 {
     /// <summary>
     /// Interaction logic for ProgressWindow.xaml

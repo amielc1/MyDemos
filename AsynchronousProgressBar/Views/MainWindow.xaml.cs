@@ -1,6 +1,6 @@
 ﻿using System.Windows;
 
-namespace AsynchronousProgressBar;
+namespace AsynchronousProgressBar.Views;
 
 public partial class MainWindow : Window
 {

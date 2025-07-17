@@ -1,9 +1,10 @@
+using AsynchronousProgressBar.Views;
 using CommonModels;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LongOperationLib;
 
-namespace AsynchronousProgressBar;
+namespace AsynchronousProgressBar.ViewModels;
 
 public partial class MainViewModel : ObservableObject
 {
