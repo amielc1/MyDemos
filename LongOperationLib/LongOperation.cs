@@ -5,6 +5,7 @@ namespace LongOperationLib;
 
 public class LongOperation
 {
+    
     // Simulates a long operation, reporting progress and supporting cancellation.
     public async Task RunAlgoAsync(IProgress<ProgressInfo> progress, CancellationToken cancellationToken)
     {
