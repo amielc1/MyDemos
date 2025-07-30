@@ -18,7 +18,7 @@ public class LongOperation
 
             TimeSpan elapsed = DateTime.UtcNow - startTime;
             TimeSpan? eta = null;
-            if (i > 0)
+            if (i > 0) 
             {
                 double percent = i / 100.0;
                 var totalEstimated = TimeSpan.FromTicks((long)(elapsed.Ticks / percent));
