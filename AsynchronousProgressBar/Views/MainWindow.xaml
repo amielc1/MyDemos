@@ -8,9 +8,9 @@
         <asynchronousProgressBarConverters:InverseBooleanConverter x:Key="InverseBooleanConverter"/>
         <asynchronousProgressBar:MainViewModel x:Key="MainViewModel"/>
     </Window.Resources>
-    <Window.DataContext>
+    <!--<Window.DataContext>
         <StaticResource ResourceKey="MainViewModel"/>
-    </Window.DataContext>
+    </Window.DataContext>-->
     <Grid Margin="20">
         <Button Content="Start"
                 Command="{Binding StartCommand}"

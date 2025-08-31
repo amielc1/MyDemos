@@ -3,11 +3,21 @@ using CommonModels;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using LongOperationLib;
+using Serilog;
 
 namespace AsynchronousProgressBar.ViewModels;
 
 public partial class MainViewModel : ObservableObject
 {
+    private readonly ILongOperation _longOperation;
+    private readonly ILogger _logger;
+
+    public MainViewModel(ILongOperation longOperation, ILogger logger)
+    {
+        _longOperation = longOperation;
+        _logger = logger;
+    }
+
     [ObservableProperty]
     private int progressValue;
 
@@ -27,6 +37,8 @@ public partial class MainViewModel : ObservableObject
         ProgressText = "Starting...";
         _cts = new CancellationTokenSource();
 
+        _logger.Information("Starting operation");
+
         var progress = new Progress<ProgressInfo>(info =>
         {
             ProgressValue = info.Percent;
@@ -39,22 +51,29 @@ public partial class MainViewModel : ObservableObject
                 ProgressText = $"Progress: {info.Percent}%";
             }
         });
+
         var progressWindow = new ProgressWindow
         {
-            DataContext = this // or a new ProgressViewModel if you separate concerns
+            DataContext = this
         };
         progressWindow.Show();
-        var longOp = new LongOperation();
 
         try
         {
-            await longOp.RunAlgoAsync(progress, _cts.Token);
+            await _longOperation.RunAlgoAsync(progress, _cts.Token);
             ProgressText = "Completed!";
+            _logger.Information("Operation completed successfully");
             progressWindow.Close();
         }
         catch (OperationCanceledException)
         {
             ProgressText = "Aborted!";
+            _logger.Information("Operation was cancelled by user");
+        }
+        catch (Exception ex)
+        {
+            _logger.Error(ex, "Operation failed");
+            ProgressText = "Error occurred!";
         }
         finally
         {
@@ -67,6 +86,7 @@ public partial class MainViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(CanAbort))]
     private void Abort()
     {
+        _logger.Information("Operation abort requested");
         _cts?.Cancel();
     }
 
